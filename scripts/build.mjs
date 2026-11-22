@@ -474,11 +474,16 @@ function skyline(T, id, days) {
   return svg(W, H, `${total} GitHub contributions in the last 12 months. Busiest day ${facts[0][1]}; longest streak ${longest} days.`, b);
 }
 
-// ── project bars: one slim glass bar per shown project ───────────────────────
-// The site lists projects by their `order`, newest first, so the top LATEST
-// are always shown, then every featured one, kept in site order.
-const LATEST = 3;
-const shownProjects = (c) => c.projects.filter((p, i) => i < LATEST || p.featured);
+// ── project bars: one slim glass bar per project, in site order ──────────────
+// Site projects left off the profile, by slug; every other one is shown.
+const HIDDEN = new Set([
+  'the-order-of-elf',
+  'the-order-of-boo',
+  'wutan-rise-of-the-deceiver',
+  'bubble-up',
+  'relic-revival-run',
+]);
+const shownProjects = (c) => c.projects.filter((p) => !HIDDEN.has(p.slug));
 const firstSentence = (d) => (d.match(/^.*?[.!?](\s|$)/) || [d])[0].trim();
 // Drawn at the same 1200 width as the other images and shown at 100%, so it
 // scales with them; a title row, a hairline, then one line of description.

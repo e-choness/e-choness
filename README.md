@@ -31,6 +31,7 @@
 ## Projects
 
 <!-- PROJECTS:START -->
+<a href="https://e-choness.github.io/portfolio-site/#/proj/black-hole-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/project-black-hole-engine-dark.svg"><img src="assets/generated/project-black-hole-engine-light.svg" alt="Black Hole Engine: A real-time black hole renderer in the browser." width="100%"></picture></a><br>
 <a href="https://e-choness.github.io/portfolio-site/#/proj/solar-system-engine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/project-solar-system-engine-dark.svg"><img src="assets/generated/project-solar-system-engine-light.svg" alt="Solar System Engine: A true-scale, real-time model of the Solar System in the browser." width="100%"></picture></a><br>
 <a href="https://e-choness.github.io/portfolio-site/#/proj/songforge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/project-songforge-dark.svg"><img src="assets/generated/project-songforge-light.svg" alt="SongForge: A self-hosted AI music studio that runs on your own graphics card." width="100%"></picture></a><br>
 <a href="https://e-choness.github.io/portfolio-site/#/proj/gen-worlds"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/generated/project-gen-worlds-dark.svg"><img src="assets/generated/project-gen-worlds-light.svg" alt="Gen Worlds: A space mission design game for 1 to 4 players in the browser." width="100%"></picture></a><br>
