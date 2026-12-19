@@ -1,5 +1,5 @@
-# A toolbox for this repo's scripts: Node, Chromium for rendering the banners,
-# and the fonts the SVGs ask for, so renders match from any machine.
+# A toolbox for this repo's scripts: Node, and Chromium for rendering the
+# banners. The SVGs embed their own fonts, so renders match from any machine.
 # The repo itself is bind-mounted at /work (see compose.yaml), so outputs land
 # in your working tree; only the npm packages live in the image, at
 # /node_modules, where Node finds them walking up from /work/scripts.
@@ -12,19 +12,10 @@
 ARG NODE_VERSION=24
 FROM node:${NODE_VERSION}-trixie-slim
 
-# Chromium, plus Liberation (Arial-metric fallback for the sans stack) and
-# DejaVu (symbols like ➜ and ⌘ that the text faces lack)
+# Chromium, plus DejaVu for symbols like ➜ and ⌘ that the embedded fonts lack
 RUN apt-get update \
- && apt-get install -y --no-install-recommends chromium fonts-liberation fonts-dejavu-core ca-certificates curl \
+ && apt-get install -y --no-install-recommends chromium fonts-dejavu-core ca-certificates \
  && rm -rf /var/lib/apt/lists/*
-
-# The faces the SVGs name first: Archivo (sans) and IBM Plex Mono. Space
-# Grotesk needs nothing here; it's embedded in the SVGs.
-ARG GF=https://github.com/google/fonts/raw/main/ofl
-RUN mkdir -p /usr/local/share/fonts/web && cd /usr/local/share/fonts/web \
- && curl -fsSL -o Archivo.ttf "$GF/archivo/Archivo%5Bwdth%2Cwght%5D.ttf" \
- && for w in Regular SemiBold Bold; do curl -fsSLO "$GF/ibmplexmono/IBMPlexMono-$w.ttf"; done \
- && fc-cache -f
 
 WORKDIR /
 COPY package.json package-lock.json ./
